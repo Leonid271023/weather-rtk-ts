@@ -1,5 +1,5 @@
 import {createSlice} from "@reduxjs/toolkit";
-import type { WeatherInfo} from "../../utils/types";
+import type {WeatherInfo} from "../../utils/types";
 import {fetchWeather} from "../api/actionWeather.ts";
 
 
