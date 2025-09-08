@@ -1,9 +1,7 @@
-export interface  WeatherInfo{
+export interface WeatherInfo {
     country: string;
     city: string;
-    temp: number | null;
-    pressure: number | null;
+    temp: number;
+    pressure: number;
     sunset: string;
-    loading: boolean;
-    message: string;
 }

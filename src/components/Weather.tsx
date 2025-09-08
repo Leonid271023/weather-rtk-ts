@@ -1,25 +1,23 @@
 import {useAppSelector} from "../app/hooks.ts";
 
-
-
 const Weather = () => {
-    const { loading, message, country, city, temp, pressure, sunset } = useAppSelector(state => state.weather);
+    const weather = useAppSelector(state => state.weather);
+    const message = useAppSelector(state => state.message);
 
     return (
-        <div className="infoWeath">
-            {loading && <p>Loading...</p>}
-            {!loading && message && <p>{message}</p>}
-            {!loading && !message && (
+        <div className={'infoWeath'}>
+            {!message &&
                 <>
-                    <p>Location: {country}, {city}</p>
-                    <p>Temp: {temp}°C</p>
-                    <p>Pressure: {pressure} hPa</p>
-                    <p>Sunset: {sunset}</p>
+                    <p>Location: {weather.country}, {weather.city}</p>
+                    <p>Temp: {weather.temp}</p>
+                    <p>Pressure: {weather.pressure}</p>
+                    <p>Sunset: {weather.sunset}</p>
                 </>
-            )}
+            }
+            {message}
         </div>
-    );
-};
+    )
 
+}
 
 export default Weather;
