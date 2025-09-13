@@ -1,6 +1,7 @@
-import {fetchWeather} from "../features/api/actionWeather.ts";
+
 import {useAppDispatch} from "../app/hooks.ts";
 import type {FormEvent} from "react";
+import {setCity} from "../features/city/citySlice.ts";
 
 const Form = () => {
     const dispatch = useAppDispatch();
@@ -8,7 +9,7 @@ const Form = () => {
     const getCity = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         const city = e.currentTarget.city.value.trim();
-        dispatch(fetchWeather(city));
+        dispatch(setCity(city));
     }
 
     return (
