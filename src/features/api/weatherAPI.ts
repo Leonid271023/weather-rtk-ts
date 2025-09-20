@@ -2,19 +2,17 @@ import {createApi, fetchBaseQuery} from "@reduxjs/toolkit/query/react";
 import {api_key, base_url} from "../../utils/constans.ts";
 import type {WeatherInfo, WeatherInfoResponse} from "../../utils/types";
 
-//todo homework 3 propose ideas: how refetch weather info after user defined timeout
+
 export const weatherAPI = createApi({
     reducerPath: 'weatherAPI',
     baseQuery: fetchBaseQuery({baseUrl: base_url}),
-    //todo homework 2 learn refetchOnMountOrArgChange
-    refetchOnMountOrArgChange: 300,
+    // refetchOnMountOrArgChange:
 
     endpoints: builder => ({
         getWeatherByCity: builder.query<WeatherInfo, string>({
             query: city => `?q=${city}&appid=${api_key}&units=metric`,
-            //todo homework 1 learn keepUnusedDataFor
-            // keepUnusedDataFor:
-            keepUnusedDataFor:60,
+
+            keepUnusedDataFor:10,
             transformResponse: (data: WeatherInfoResponse) => ({
                 city: data.name,
                 temp: data.main.temp,
